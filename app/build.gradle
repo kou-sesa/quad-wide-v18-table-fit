@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.kou.quadwidev18'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.kou.quadwidev18'
+        minSdk 23
+        targetSdk 35
+        versionCode 18
+        versionName '18.0'
+    }
+}

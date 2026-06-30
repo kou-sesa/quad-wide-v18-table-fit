@@ -1,0 +1,3535 @@
+:root {
+  --page-bg: #ffffff;
+  --paper: #ffffff;
+  --paper-soft: #f7f7f7;
+  --text: #2d2d2d;
+  --muted: #616161;
+  --line: #d7d7d7;
+  --line-soft: #ececec;
+  --green: #2e9b3f;
+  --green-soft: #edf6ea;
+  --lavender: #8d90bf;
+  --lavender-soft: #efeff8;
+  --mint: #75ad82;
+  --mint-soft: #edf7ef;
+  --sky: #8abdd9;
+  --sky-soft: #eef6fb;
+  --peach: #d7b190;
+  --peach-soft: #fbf3ed;
+  --gold: #b9975b;
+  --good: #137267;
+  --bad: #b42318;
+  --warn: #d92d20;
+  --input-bg: #ffffff;
+  --input-text: #111827;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  margin: 0;
+  padding: 18px 16px 14px;
+  background: #ffffff;
+  color: #1f2f3f;
+  border-bottom: 1px solid #d9ddd9;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .05);
+  position: relative;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, #2a8f39, #3fa34d);
+}
+
+header::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 108px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2f8f3d, #8a98c9);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: .025em;
+  font-weight: 850;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  background: #ffffff;
+}
+
+.top-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.top-layout > .card {
+  min-width: 0;
+  margin: 12px 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-layout .paste-box textarea {
+  width: 100%;
+  max-width: none;
+  min-height: 92px;
+  flex: 0 0 auto;
+}
+
+.top-layout .paste-actions button {
+  white-space: normal;
+  line-height: 1.25;
+}
+
+
+.card {
+  --accent: #999;
+  --soft: #f7f7f7;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 12px 10px;
+  margin: 10px 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--accent);
+}
+
+.result { --accent: var(--green); --soft: var(--green-soft); }
+.paste-card { --accent: var(--lavender); --soft: var(--lavender-soft); }
+.odds-table-card { --accent: var(--lavender); --soft: var(--lavender-soft); }
+.controls { --accent: var(--mint); --soft: var(--mint-soft); }
+#detailsBox { --accent: var(--sky); --soft: var(--sky-soft); }
+.small-note { --accent: var(--peach); --soft: var(--peach-soft); }
+
+.card h2,
+.card h3 {
+  color: #243447;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #f2f2f2 0%, var(--soft) 100%);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #f7f7f7 0%, #ffffff 100%);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  font-size: .94rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: #2f3b45;
+}
+
+input, select, textarea, button {
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 7px 8px;
+  background: var(--input-bg);
+  color: var(--input-text);
+  border-color: #d7dce2;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(141, 144, 191, .18);
+  border-color: var(--lavender);
+}
+
+button {
+  padding: 8px 10px;
+  border: 1px solid #9f8a63;
+  background: linear-gradient(135deg, #b69a67, #92784e);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(69, 56, 39, .12);
+}
+
+button[type="button"] {
+  background: linear-gradient(135deg, #7f8ea1, #667487);
+  border-color: #6c7788;
+}
+
+button#pasteButton {
+  background: linear-gradient(135deg, #79a55c, #4f8f38);
+  border-color: #5b8b47;
+}
+
+button:hover { filter: brightness(1.04); }
+
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #d9dfe5;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  color: #111827;
+  background: #ffffff;
+}
+th, td { border-bottom: 1px solid #e8ecef; padding: 6px; text-align: left; }
+th { background: #f3f5f6; color: #2f3b45; font-size: .85rem; }
+td.rank { width: 44px; text-align: center; font-weight: 800; color: #374151; }
+td input { padding: 6px; }
+
+.focus-rank-row td {
+  background: #fbe8ee;
+  color: #8f3b56;
+  font-weight: 800;
+}
+.focus-rank-row td input {
+  background: #ffffff;
+  color: #8f3b56;
+  font-weight: 800;
+  border-color: #d8b7c2;
+}
+.focus-rank-row .rank {
+  color: #8f3b56;
+  font-weight: 900;
+}
+
+.paste-box { margin-top: 8px; color: var(--muted); }
+.paste-box textarea { margin: 6px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.result {
+  background: #ffffff;
+}
+
+.result .decision {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  letter-spacing: .06em;
+}
+.decision.purchase { color: white; background: linear-gradient(135deg, var(--good), #0e5d56); }
+.decision.skip { color: white; background: linear-gradient(135deg, var(--bad), #8f1d16); }
+
+.grid, .details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.top-layout .result-grid {
+  flex: 0 0 auto;
+}
+
+.result-grid div, .details-grid div {
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 8px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.result-grid div:nth-child(1) { background: #edf6ea; }
+.result-grid div:nth-child(2) { background: #efeff8; }
+.result-grid div:nth-child(3) { background: #eef6fb; }
+.result-grid div:nth-child(4) { background: #fbf3ed; }
+
+.result-grid span { display: block; color: var(--muted); font-size: .82rem; }
+.result-grid strong { font-size: 1.05rem; color: #243447; }
+
+
+.danger-indicator {
+  color: var(--warn);
+  border-color: #f1a49d !important;
+  background: #fff4f2 !important;
+}
+.danger-indicator strong {
+  color: var(--warn);
+}
+
+.alert {
+  margin-top: 8px;
+  border-radius: 12px;
+  padding: 8px;
+  border: 2px solid;
+  font-weight: 800;
+}
+.alert.warn {
+  background: #fff4f2;
+  border-color: #f1a49d;
+  color: var(--warn);
+}
+.alert.warn strong { color: var(--warn); }
+.alert.stop {
+  background: #fff4f2;
+  border-color: #f1a49d;
+  color: var(--warn);
+}
+
+.reason { color: var(--muted); margin: 8px 0 0; }
+.compact div { font-size: .92rem; }
+.small-note { color: var(--muted); font-size: .92rem; }
+.small-note h2 { color: #243447; }
+
+.paste-box.always-open {
+  margin: 6px 0 0;
+  padding: 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.top-layout .paste-box.always-open {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.paste-box.always-open h3 {
+  margin: 0 0 4px;
+  font-size: .95rem;
+  color: #243447;
+}
+.paste-box.always-open p { margin: 6px 0; }
+
+.paste-actions {
+  margin-top: 6px;
+  flex-direction: column;
+  align-items: start;
+}
+.paste-actions button { width: 100%; }
+.paste-message {
+  min-height: 1.2em;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: .9rem;
+}
+
+.paste-box textarea {
+  display: block;
+  width: calc(100% - 56px);
+  max-width: 620px;
+  margin: 8px auto;
+}
+@media (max-width: 420px) {
+  .paste-box textarea { width: calc(100% - 64px); }
+}
+
+.odds-title {
+  font-size: clamp(0.9rem, 4vw, 1.05rem);
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 720px) {
+  .controls, .details-grid { grid-template-columns: 1fr; }
+  main { padding: 10px; }
+  .card { padding: 12px 10px 10px; border-radius: 14px; }
+  header h1 { font-size: 1.2rem; }
+  .top-layout { gap: 8px; }
+  .top-layout > .card { margin: 10px 0; }
+  .top-layout .card h2 { padding: 7px 8px; }
+  .top-layout .paste-box.always-open { padding: 8px; }
+  .top-layout .paste-actions button { padding: 8px 6px; font-size: .88rem; }
+  .top-layout .result .decision { font-size: 1.05rem; padding: 6px 13px; }
+}
+
+.top-layout .odds-title {
+  white-space: normal;
+}
+
+.top-layout .result-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 520px) {
+  .top-layout .paste-box textarea { min-height: 84px; }
+  .top-layout .result-grid div { padding: 7px 6px; }
+  .top-layout .result-grid strong { font-size: .98rem; }
+  .top-layout .result-grid span { font-size: .76rem; }
+}
+
+
+/* 2026-06-07: result card layout refinement */
+.top-layout .result {
+  justify-content: flex-start;
+}
+
+.top-layout .result-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.top-layout .result-grid div {
+  width: 100%;
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 12px;
+}
+
+.top-layout .result-grid strong {
+  font-size: 1.15rem;
+}
+
+.top-layout .result .reason {
+  margin-top: 10px;
+}
+
+@media (max-width: 520px) {
+  .top-layout .result-grid div {
+    min-height: 64px;
+    padding: 9px 10px;
+  }
+  .top-layout .result-grid strong {
+    font-size: 1.08rem;
+  }
+}
+
+
+/* 2026-06-16: Wide 4-5 single strategy add-on */
+.strategy-title {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border-left: 5px solid var(--accent);
+  background: linear-gradient(180deg, #f2f2f2 0%, var(--soft) 100%);
+  color: #243447;
+  font-size: .96rem;
+  font-weight: 850;
+}
+.result .strategy-title {
+  display: block;
+}
+.strategy-separator {
+  margin: 12px 0 10px;
+  height: 1px;
+  background: #e2e6ea;
+}
+.four-five-title {
+  --accent: var(--gold);
+  --soft: #fbf6e8;
+}
+.four-five-result-grid div:nth-child(1) { background: #fbf6e8; }
+.four-five-result-grid div:nth-child(2) { background: #eef6fb; }
+.four-five-result-grid div:nth-child(3) { background: #efeff8; }
+.four-five-result-grid div:nth-child(4) { background: #fbf3ed; }
+
+
+/* 2026-06-16: layout update requested by user */
+.two-by-two-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.two-by-two-layout > .card {
+  margin: 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.v12-result-card,
+.fourfive-result-card {
+  justify-content: flex-start;
+}
+
+.paste-input-card .paste-box.always-open {
+  flex: 1 1 auto;
+}
+
+.paste-input-card textarea {
+  width: 100%;
+  max-width: none;
+  min-height: 200px;
+  margin: 8px 0 0;
+}
+
+.actions-card {
+  --accent: var(--mint);
+  --soft: var(--mint-soft);
+}
+
+.actions-card .actions-stack {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actions-card .actions-stack button {
+  width: 100%;
+}
+
+.actions-card .paste-message {
+  margin-top: 10px;
+  min-height: 3.6em;
+}
+
+.two-by-two-layout .result-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.two-by-two-layout .result-grid div {
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 12px;
+}
+
+.two-by-two-layout .result-grid strong {
+  font-size: 1.12rem;
+}
+
+@media (max-width: 720px) {
+  .two-by-two-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .two-by-two-layout .card {
+    padding: 10px 8px 9px;
+    border-radius: 14px;
+  }
+
+  .two-by-two-layout .card h2 {
+    padding: 7px 8px;
+    font-size: 0.95rem;
+  }
+
+  .two-by-two-layout .paste-box.always-open {
+    padding: 7px;
+  }
+
+  .paste-input-card textarea {
+    min-height: 170px;
+  }
+
+  .two-by-two-layout .result .decision {
+    font-size: 1.02rem;
+    padding: 6px 12px;
+  }
+
+  .two-by-two-layout .result-grid div {
+    min-height: 62px;
+    padding: 8px 9px;
+  }
+
+  .two-by-two-layout .result-grid strong {
+    font-size: 1.02rem;
+  }
+
+  .two-by-two-layout .result-grid span,
+  .two-by-two-layout .reason,
+  .actions-card .paste-message,
+  .actions-card button {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .two-by-two-layout {
+    gap: 8px;
+  }
+
+  .two-by-two-layout .card {
+    padding: 9px 7px 8px;
+  }
+
+  .paste-input-card textarea {
+    min-height: 150px;
+  }
+
+  .two-by-two-layout .result-grid div {
+    min-height: 58px;
+    padding: 7px 8px;
+  }
+
+  .two-by-two-layout .result-grid strong {
+    font-size: 0.97rem;
+  }
+
+  .two-by-two-layout .result-grid span {
+    font-size: 0.74rem;
+  }
+}
+
+
+/* 2026-06-16: final compact two-column result refinements */
+.two-by-two-layout .strategy-title {
+  font-size: 0.92rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.two-by-two-layout .result-grid div {
+  min-height: 54px;
+  padding: 7px 8px;
+}
+
+.two-by-two-layout .result-grid span {
+  display: block;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.72rem;
+}
+
+.two-by-two-layout .result-grid strong {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.96rem;
+}
+
+.two-by-two-layout .result .decision {
+  font-size: 1.02rem;
+  padding: 6px 12px;
+  margin-bottom: 7px;
+}
+
+.fourfive-result-card { --accent: var(--gold); --soft: #fbf6e8; }
+.v12-result-card { --accent: var(--green); --soft: var(--green-soft); }
+
+@media (max-width: 520px) {
+  .two-by-two-layout .strategy-title {
+    font-size: 0.82rem;
+    padding: 6px 6px;
+  }
+
+  .two-by-two-layout .result-grid div {
+    min-height: 50px;
+    padding: 6px 6px;
+  }
+
+  .two-by-two-layout .result-grid span {
+    font-size: 0.66rem;
+  }
+
+  .two-by-two-layout .result-grid strong {
+    font-size: 0.86rem;
+  }
+
+  .two-by-two-layout .result .decision {
+    font-size: 0.95rem;
+    padding: 5px 10px;
+  }
+}
+
+
+/* 2026-06-16: correction - top keeps v12 left / Wide4-5 right, bottom swaps operation left / paste right */
+.odds-title-two-line {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.18;
+  font-size: clamp(0.78rem, 3.4vw, 0.96rem);
+  white-space: normal;
+  min-height: 48px;
+}
+
+.odds-title-two-line span {
+  display: block;
+}
+
+.two-by-two-layout .strategy-title {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  line-height: 1.15;
+  font-size: clamp(0.82rem, 3.4vw, 0.96rem);
+}
+
+.two-by-two-layout .result-grid div {
+  min-height: 58px;
+  gap: 2px;
+}
+
+.two-by-two-layout .result-grid span {
+  font-size: clamp(0.68rem, 2.8vw, 0.8rem);
+  line-height: 1.15;
+}
+
+.two-by-two-layout .result-grid strong {
+  font-size: clamp(0.88rem, 3.6vw, 1.06rem);
+  line-height: 1.2;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.two-by-two-layout .result .decision {
+  font-size: clamp(0.96rem, 4vw, 1.16rem);
+  line-height: 1.1;
+}
+
+@media (max-width: 520px) {
+  .odds-title-two-line {
+    min-height: 44px;
+    font-size: 0.78rem;
+  }
+
+  .two-by-two-layout .strategy-title {
+    min-height: 40px;
+    font-size: 0.82rem;
+  }
+
+  .two-by-two-layout .result-grid div {
+    min-height: 54px;
+    padding: 7px 7px;
+  }
+
+  .two-by-two-layout .result-grid span {
+    font-size: 0.68rem;
+  }
+
+  .two-by-two-layout .result-grid strong {
+    font-size: 0.88rem;
+  }
+}
+
+
+/* 2026-06-16: remove app title row and lift layout */
+body > header {
+  display: none !important;
+}
+
+main {
+  padding-top: 8px;
+}
+
+.two-by-two-layout {
+  margin-top: 0;
+}
+
+@media (max-width: 520px) {
+  main {
+    padding-top: 6px;
+  }
+}
+
+
+/* 2026-06-16: user requested title fit and taller paste area */
+.odds-title-two-line {
+  gap: 0;
+  min-height: 50px;
+  font-size: clamp(0.72rem, 3.1vw, 0.92rem);
+}
+
+.odds-title-two-line span {
+  white-space: nowrap;
+}
+
+.paste-input-card {
+  min-height: 430px;
+}
+
+.paste-input-card .paste-box.always-open {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.paste-input-card textarea {
+  flex: 1 1 auto;
+  min-height: 290px;
+}
+
+@media (max-width: 720px) {
+  .odds-title-two-line {
+    min-height: 46px;
+    font-size: 0.74rem;
+    line-height: 1.12;
+  }
+
+  .paste-input-card {
+    min-height: 410px;
+  }
+
+  .paste-input-card textarea {
+    min-height: 270px;
+  }
+}
+
+@media (max-width: 520px) {
+  .odds-title-two-line {
+    min-height: 44px;
+    font-size: 0.70rem;
+    line-height: 1.1;
+  }
+
+  .paste-input-card {
+    min-height: 395px;
+  }
+
+  .paste-input-card textarea {
+    min-height: 255px;
+  }
+}
+
+
+/* 2026-06-16: final correction - shrink paste area to align with operation buttons */
+.paste-input-card {
+  min-height: auto;
+}
+
+.paste-input-card .paste-box.always-open {
+  flex: 0 0 auto;
+}
+
+.paste-input-card textarea {
+  flex: 0 0 auto;
+  min-height: 138px;
+  height: 138px;
+  resize: vertical;
+}
+
+@media (max-width: 720px) {
+  .paste-input-card {
+    min-height: auto;
+  }
+
+  .paste-input-card textarea {
+    min-height: 126px;
+    height: 126px;
+  }
+}
+
+@media (max-width: 520px) {
+  .paste-input-card {
+    min-height: auto;
+  }
+
+  .paste-input-card textarea {
+    min-height: 112px;
+    height: 112px;
+  }
+}
+
+/* v12 × Wide45 Balance integration */
+body, main { background: #ffffff; }
+main { padding-top: 8px; }
+.app-title-card {
+  margin: 2px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #e3e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0,0,0,.04);
+}
+.app-title-main {
+  color: #243447;
+  font-weight: 900;
+  font-size: clamp(1.0rem, 4.2vw, 1.35rem);
+  letter-spacing: .01em;
+}
+.app-title-sub {
+  color: var(--muted);
+  font-weight: 750;
+  font-size: .86rem;
+  margin-top: 2px;
+}
+.tri-row-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.tri-row-layout > .card {
+  min-width: 0;
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.balance-result-card { --accent: var(--gold); --soft: #fbf6e8; }
+.balance-condition-card { --accent: var(--gold); --soft: #fbf6e8; }
+.balance-title { --accent: var(--gold); --soft: #fbf6e8; }
+.condition-title { --accent: var(--gold); --soft: #fbf6e8; }
+.tri-row-layout .strategy-title,
+.tri-row-layout .odds-title {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  line-height: 1.15;
+  font-size: clamp(0.78rem, 3.1vw, .96rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tri-row-layout .result-grid {
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.tri-row-layout .result-grid div {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7px 8px;
+}
+.tri-row-layout .result-grid span,
+.condition-list span {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(0.64rem, 2.6vw, 0.78rem);
+  line-height: 1.12;
+}
+.tri-row-layout .result-grid strong,
+.condition-list strong {
+  display: block;
+  margin-top: 3px;
+  color: #243447;
+  font-size: clamp(0.82rem, 3.3vw, 1.0rem);
+  line-height: 1.15;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.tri-row-layout .decision {
+  font-size: clamp(.9rem, 3.7vw, 1.08rem);
+  line-height: 1.05;
+  padding: 5px 10px;
+  margin-bottom: 7px;
+}
+.paste-input-card textarea {
+  width: 100%;
+  max-width: none;
+  min-height: 146px;
+  height: 146px;
+  margin: 8px 0 0;
+  resize: vertical;
+}
+.actions-card { --accent: var(--mint); --soft: var(--mint-soft); }
+.actions-card .actions-stack {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.actions-card .actions-stack button { width: 100%; }
+.actions-card .paste-message {
+  margin-top: 8px;
+  min-height: 3.3em;
+}
+.compact-field label { font-size: .86rem; }
+.compact-field select { padding: 6px 8px; }
+.condition-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.condition-list div,
+.stake-note {
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 7px 8px;
+  background: #ffffff;
+  color: var(--text);
+}
+.condition-list div:nth-child(1) { background: #edf6ea; }
+.condition-list div:nth-child(2) { background: #efeff8; }
+.condition-list div:nth-child(3) { background: #fbf6e8; }
+.ok { color: var(--good) !important; display: inline !important; }
+.ng { color: var(--bad) !important; display: inline !important; }
+.stake-note {
+  margin-top: 8px;
+  font-size: .82rem;
+  font-weight: 760;
+  background: #fffdf6;
+}
+.stake-note strong { color: #6f541b; }
+.stake-total {
+  border-top: 1px solid #e8ddbb;
+  margin-top: 5px;
+  padding-top: 5px;
+  text-align: right;
+  color: #243447;
+}
+.odds-table-card { margin-top: 12px; }
+@media (max-width: 720px) {
+  main { padding: 6px 10px 12px; }
+  .app-title-card { padding: 8px 10px; margin-bottom: 8px; }
+  .tri-row-layout { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tri-row-layout .card { padding: 9px 7px 8px; border-radius: 14px; }
+  .tri-row-layout .strategy-title,
+  .tri-row-layout .odds-title { min-height: 38px; padding: 6px 6px; font-size: .78rem; }
+  .paste-input-card textarea { min-height: 120px; height: 120px; }
+  .tri-row-layout .result-grid div { min-height: 46px; padding: 6px 6px; }
+  .tri-row-layout .result-grid span,
+  .condition-list span { font-size: .62rem; }
+  .tri-row-layout .result-grid strong,
+  .condition-list strong { font-size: .78rem; }
+  .tri-row-layout .decision { font-size: .88rem; padding: 5px 8px; }
+  .actions-card button, .actions-card .paste-message, .reason { font-size: .80rem; }
+  .stake-note { font-size: .74rem; padding: 6px; }
+}
+
+
+/* 2026-06-18: requested title background and paste button relocation */
+.app-title-card {
+  background: linear-gradient(135deg, #eef7ff 0%, #f6f1ff 48%, #fff7e6 100%) !important;
+  border: 1px solid #d6e2f2 !important;
+  box-shadow: 0 4px 12px rgba(80, 110, 150, .10) !important;
+}
+
+.app-title-card::before {
+  content: "";
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  margin: -2px 0 7px;
+  background: linear-gradient(90deg, #79aee8, #9b8bd7, #d2aa4c);
+}
+
+.paste-trigger-area {
+  margin-top: 8px;
+}
+
+.paste-input-card #pasteButton {
+  width: 100%;
+  display: block;
+  padding: 9px 8px;
+  line-height: 1.25;
+  white-space: normal;
+  font-weight: 900;
+  background: linear-gradient(135deg, #79a55c, #4f8f38);
+  border-color: #5b8b47;
+}
+
+@media (max-width: 720px) {
+  .paste-trigger-area {
+    margin-top: 7px;
+  }
+
+  .paste-input-card #pasteButton {
+    padding: 8px 6px;
+    font-size: .82rem;
+  }
+}
+
+
+/* 2026-06-18 v3: shorten paste field and place parse button directly beneath it */
+.paste-input-card .paste-box.always-open {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.paste-input-card textarea {
+  min-height: 96px !important;
+  height: 96px !important;
+  resize: vertical;
+}
+
+.paste-trigger-area {
+  margin-top: 10px !important;
+}
+
+.paste-input-card #pasteButton {
+  width: 100%;
+  display: block;
+}
+
+.actions-card .actions-stack {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .paste-input-card textarea {
+    min-height: 86px !important;
+    height: 86px !important;
+  }
+}
+
+
+/* 2026-06-18 v4: premium app-style UI and move paste utility buttons into input card */
+body {
+  background: linear-gradient(180deg, #f5f7fb 0%, #ffffff 18%, #ffffff 100%) !important;
+}
+
+main {
+  max-width: 1020px;
+  padding-bottom: 18px;
+}
+
+.card {
+  border: 1px solid #dde4ef;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(37, 53, 78, .08);
+}
+
+.card::before {
+  height: 5px;
+  opacity: .95;
+}
+
+.tri-row-layout .strategy-title,
+.tri-row-layout .odds-title {
+  border: none !important;
+  color: #ffffff !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  font-weight: 900 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 2px 4px rgba(0,0,0,.06);
+}
+
+.v12-result-card .strategy-title {
+  background: linear-gradient(180deg, #39b652 0%, #2f993f 100%) !important;
+}
+.paste-input-card .odds-title {
+  background: linear-gradient(180deg, #9c9fd9 0%, #7f83c9 100%) !important;
+}
+.fourfive-result-card .strategy-title {
+  background: linear-gradient(180deg, #8c63d7 0%, #6742bd 100%) !important;
+}
+.balance-result-card .strategy-title,
+.balance-condition-card .strategy-title {
+  background: linear-gradient(180deg, #c7a03b 0%, #a47f1a 100%) !important;
+}
+.actions-card .odds-title {
+  background: linear-gradient(180deg, #e09b2a 0%, #c67e11 100%) !important;
+}
+
+.app-title-card {
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+.app-title-main {
+  font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+}
+.app-title-sub {
+  font-size: .9rem;
+}
+
+.decision.purchase {
+  background: linear-gradient(180deg, #198f84 0%, #116b62 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.20);
+}
+.decision.skip {
+  background: linear-gradient(180deg, #c1271f 0%, #931b16 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+.tri-row-layout .decision {
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.result-grid div,
+.condition-list div,
+.stake-note {
+  border: 1px solid #e3e8ef;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.paste-box.always-open {
+  border-radius: 16px;
+  border-color: #dbe2ed;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+.paste-box.always-open h3 {
+  background: linear-gradient(180deg, #fafbff 0%, #f3f6ff 100%);
+  border-left: 5px solid #8489d2;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: .96rem;
+  font-weight: 900;
+}
+
+.paste-input-card textarea {
+  min-height: 84px !important;
+  height: 84px !important;
+  border-radius: 14px;
+  border: 1px solid #cfd8e6;
+  background: #ffffff;
+  box-shadow: inset 0 1px 3px rgba(28, 44, 68, .04);
+}
+
+.paste-trigger-area {
+  margin-top: 10px !important;
+}
+
+.paste-input-card #pasteButton,
+.paste-secondary-buttons button {
+  width: 100%;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 900;
+}
+
+.paste-secondary-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#pasteButton {
+  background: linear-gradient(180deg, #7db659 0%, #589d3b 100%) !important;
+  border-color: #5d9449 !important;
+}
+
+#pasteClearButton {
+  background: linear-gradient(180deg, #5d95e2 0%, #3c74c8 100%) !important;
+  border-color: #4a78ba !important;
+}
+
+#clearButton {
+  background: linear-gradient(180deg, #7f8ea3 0%, #627187 100%) !important;
+  border-color: #6a778a !important;
+}
+
+.paste-message {
+  margin: 8px 2px 0;
+  min-height: 2.4em;
+  font-size: .86rem;
+  line-height: 1.35;
+}
+
+.actions-card {
+  justify-content: flex-start;
+}
+
+.compact-field label {
+  font-size: .88rem;
+  font-weight: 900;
+}
+
+.compact-field select {
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1px solid #d2dae6;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+  box-shadow: inset 0 1px 2px rgba(38, 52, 74, .05);
+}
+
+.table-wrap {
+  border-radius: 16px;
+  border-color: #dbe2ec;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+th {
+  background: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+  font-weight: 900;
+}
+
+#detailsBox h2,
+.small-note h2,
+.odds-table-card h2 {
+  border: none !important;
+  color: #243447 !important;
+  background: linear-gradient(180deg, #f5f7fa 0%, #eef2f7 100%) !important;
+  border-radius: 12px !important;
+  padding: 9px 11px !important;
+}
+
+@media (max-width: 720px) {
+  .card {
+    border-radius: 16px;
+  }
+  .tri-row-layout .strategy-title,
+  .tri-row-layout .odds-title {
+    padding: 9px 10px !important;
+  }
+  .paste-input-card textarea {
+    min-height: 78px !important;
+    height: 78px !important;
+  }
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    padding: 9px 8px;
+    font-size: .84rem;
+  }
+  .paste-message {
+    font-size: .8rem;
+  }
+}
+
+
+/* 2026-06-18 v5: remove racecourse operation area, split Balance conditions / stake, one-line paste message */
+.actions-card { display: none !important; }
+.balance-stake-card { --accent: var(--gold); --soft: #fbf6e8; }
+.stake-title { --accent: var(--gold); --soft: #fbf6e8; }
+.balance-stake-card .strategy-title,
+.balance-condition-card .strategy-title {
+  background: linear-gradient(180deg, #c7a03b 0%, #a47f1a 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+.balance-stake-card .stake-card-body {
+  margin-top: 0;
+  font-size: clamp(.78rem, 3.1vw, .94rem);
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.balance-condition-card .condition-list div {
+  min-height: 42px;
+}
+.paste-message {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  min-height: 1.2em !important;
+  font-size: clamp(.66rem, 2.7vw, .82rem) !important;
+  line-height: 1.2 !important;
+  margin-top: 7px !important;
+}
+.paste-input-card textarea {
+  min-height: 76px !important;
+  height: 76px !important;
+}
+@media (max-width: 720px) {
+  .balance-stake-card .stake-card-body { min-height: 118px; gap: 5px; }
+  .balance-condition-card .condition-list div { min-height: 40px; }
+  .paste-input-card textarea { min-height: 72px !important; height: 72px !important; }
+}
+@media (max-width: 520px) {
+  .balance-stake-card .stake-card-body { min-height: 112px; font-size: .74rem; }
+  .paste-message { font-size: .68rem !important; }
+}
+
+
+/* 2026-06-18 v6: slightly larger typography and edge-to-edge colored title bars */
+.v12-result-card { --card-border: #2f993f; border-color: var(--card-border) !important; }
+.paste-input-card { --card-border: #7f83c9; border-color: var(--card-border) !important; }
+.fourfive-result-card { --card-border: #6742bd; border-color: var(--card-border) !important; }
+.balance-result-card,
+.balance-condition-card,
+.balance-stake-card { --card-border: #a47f1a; border-color: var(--card-border) !important; }
+
+.tri-row-layout > .card {
+  overflow: hidden;
+  padding: 10px 10px 10px;
+}
+
+.tri-row-layout > .card::before {
+  display: none !important;
+}
+
+.tri-row-layout .strategy-title,
+.tri-row-layout .odds-title {
+  margin: -10px -10px 10px !important;
+  border-radius: 0 !important;
+  min-height: 46px;
+  padding: 11px 12px !important;
+  font-size: clamp(0.82rem, 3.15vw, 1.0rem) !important;
+  letter-spacing: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+.tri-row-layout .result .decision {
+  font-size: clamp(0.96rem, 3.95vw, 1.14rem) !important;
+  padding: 8px 14px;
+}
+
+.tri-row-layout .result-grid span,
+.condition-list span,
+.balance-stake-card .stake-card-body,
+.reason {
+  font-size: clamp(0.72rem, 2.75vw, 0.86rem) !important;
+  line-height: 1.18;
+}
+
+.tri-row-layout .result-grid strong,
+.condition-list strong,
+.stake-note strong {
+  font-size: clamp(0.92rem, 3.45vw, 1.08rem) !important;
+  line-height: 1.18;
+}
+
+.paste-input-card #pasteButton,
+.paste-secondary-buttons button {
+  font-size: clamp(0.84rem, 3vw, 0.95rem);
+}
+
+.paste-message {
+  font-size: clamp(0.72rem, 2.7vw, 0.85rem) !important;
+}
+
+.balance-condition-card .condition-list div,
+.balance-stake-card .stake-card-body,
+.tri-row-layout .result-grid div {
+  border-radius: 13px;
+}
+
+@media (max-width: 720px) {
+  .tri-row-layout > .card {
+    padding: 8px 8px 8px;
+  }
+
+  .tri-row-layout .strategy-title,
+  .tri-row-layout .odds-title {
+    margin: -8px -8px 9px !important;
+    min-height: 43px;
+    padding: 9px 10px !important;
+    font-size: .80rem !important;
+  }
+
+  .tri-row-layout .result-grid span,
+  .condition-list span,
+  .balance-stake-card .stake-card-body,
+  .reason {
+    font-size: .76rem !important;
+  }
+
+  .tri-row-layout .result-grid strong,
+  .condition-list strong,
+  .stake-note strong {
+    font-size: .86rem !important;
+  }
+
+  .tri-row-layout .result .decision {
+    font-size: .92rem !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .tri-row-layout > .card {
+    padding: 7px 7px 7px;
+  }
+
+  .tri-row-layout .strategy-title,
+  .tri-row-layout .odds-title {
+    margin: -7px -7px 8px !important;
+    min-height: 41px;
+    padding: 8px 9px !important;
+    font-size: .78rem !important;
+  }
+
+  .tri-row-layout .result-grid span,
+  .condition-list span,
+  .balance-stake-card .stake-card-body,
+  .reason {
+    font-size: .73rem !important;
+  }
+
+  .tri-row-layout .result-grid strong,
+  .condition-list strong,
+  .stake-note strong {
+    font-size: .82rem !important;
+  }
+
+  .tri-row-layout .result .decision {
+    font-size: .90rem !important;
+  }
+
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    font-size: .82rem;
+  }
+
+  .paste-message {
+    font-size: .70rem !important;
+  }
+}
+
+
+/* 2026-06-18 v7: enlarge result-area typography further while keeping one-line layout stable */
+.tri-row-layout .result-grid div,
+.condition-list div,
+.stake-note {
+  padding: 6px 7px !important;
+}
+
+.tri-row-layout .result-grid div {
+  min-height: 45px !important;
+}
+
+.tri-row-layout .result-grid span,
+.condition-list span,
+.balance-stake-card .stake-card-body,
+.reason {
+  font-size: clamp(0.78rem, 2.95vw, 0.92rem) !important;
+  line-height: 1.12 !important;
+}
+
+.tri-row-layout .result-grid strong,
+.condition-list strong,
+.stake-note strong {
+  font-size: clamp(0.99rem, 3.75vw, 1.16rem) !important;
+  line-height: 1.10 !important;
+  margin-top: 2px !important;
+}
+
+.tri-row-layout .result .decision {
+  font-size: clamp(1.00rem, 4.15vw, 1.20rem) !important;
+  line-height: 1.02 !important;
+  padding: 8px 12px !important;
+}
+
+.stake-note {
+  font-size: clamp(0.78rem, 2.95vw, 0.92rem) !important;
+}
+
+@media (max-width: 720px) {
+  .tri-row-layout .result-grid div,
+  .condition-list div,
+  .stake-note {
+    padding: 6px 6px !important;
+  }
+
+  .tri-row-layout .result-grid div {
+    min-height: 43px !important;
+  }
+
+  .tri-row-layout .result-grid span,
+  .condition-list span,
+  .balance-stake-card .stake-card-body,
+  .reason,
+  .stake-note {
+    font-size: .80rem !important;
+    line-height: 1.10 !important;
+  }
+
+  .tri-row-layout .result-grid strong,
+  .condition-list strong,
+  .stake-note strong {
+    font-size: .92rem !important;
+    line-height: 1.08 !important;
+  }
+
+  .tri-row-layout .result .decision {
+    font-size: .98rem !important;
+    padding: 7px 11px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .tri-row-layout .result-grid div,
+  .condition-list div,
+  .stake-note {
+    padding: 5px 6px !important;
+  }
+
+  .tri-row-layout .result-grid span,
+  .condition-list span,
+  .balance-stake-card .stake-card-body,
+  .reason,
+  .stake-note {
+    font-size: .77rem !important;
+  }
+
+  .tri-row-layout .result-grid strong,
+  .condition-list strong,
+  .stake-note strong {
+    font-size: .89rem !important;
+  }
+
+  .tri-row-layout .result .decision {
+    font-size: .96rem !important;
+  }
+}
+
+
+/* 2026-06-18 v8: align top title heights and force paste buttons to one line on phone */
+.tri-row-layout .strategy-title,
+.tri-row-layout .odds-title,
+.tri-row-layout .odds-title-two-line {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  box-sizing: border-box !important;
+}
+
+.tri-row-layout .odds-title-two-line {
+  line-height: 1.08 !important;
+  gap: 0 !important;
+}
+
+.paste-input-card #pasteButton,
+.paste-secondary-buttons button {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  line-height: 1.05 !important;
+}
+
+@media (max-width: 720px) {
+  .tri-row-layout .strategy-title,
+  .tri-row-layout .odds-title,
+  .tri-row-layout .odds-title-two-line {
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+  }
+
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    font-size: 0.72rem !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    letter-spacing: -0.04em !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .tri-row-layout .strategy-title,
+  .tri-row-layout .odds-title,
+  .tri-row-layout .odds-title-two-line {
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+  }
+
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    font-size: 0.68rem !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    letter-spacing: -0.06em !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    font-size: 0.64rem !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    letter-spacing: -0.08em !important;
+  }
+}
+
+
+/* 2026-06-18 v9: maximize strategy title text and make paste buttons a bit taller */
+.tri-row-layout .strategy-title {
+  font-size: clamp(0.98rem, 3.9vw, 1.22rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.tri-row-layout .odds-title {
+  letter-spacing: -0.02em !important;
+}
+
+.paste-input-card #pasteButton,
+.paste-secondary-buttons button {
+  min-height: 48px !important;
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+  border-radius: 15px !important;
+}
+
+@media (max-width: 720px) {
+  .tri-row-layout .strategy-title {
+    font-size: 1.02rem !important;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+  }
+
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    min-height: 46px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    font-size: 0.71rem !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .tri-row-layout .strategy-title {
+    font-size: 1.00rem !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    min-height: 44px !important;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+    font-size: 0.665rem !important;
+    letter-spacing: -0.065em !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .tri-row-layout .strategy-title {
+    font-size: 0.96rem !important;
+  }
+
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    min-height: 43px !important;
+    font-size: 0.625rem !important;
+    letter-spacing: -0.085em !important;
+  }
+}
+
+
+/* 2026-06-18 v10: add background color to Wide45 Balance 4-5 row */
+.balance-result-grid div:nth-child(5) {
+  background: #f4f1fb !important;
+}
+
+
+/* 2026-06-18 v11: make three input buttons 2-line with larger font */
+.paste-input-card #pasteButton,
+.paste-secondary-buttons button {
+  white-space: normal !important;
+  min-height: 56px !important;
+  height: auto !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  line-height: 1.08 !important;
+}
+
+.paste-input-card #pasteButton span,
+.paste-secondary-buttons button span {
+  display: block;
+  text-align: center;
+}
+
+.paste-input-card #pasteButton span:first-child,
+.paste-secondary-buttons button span:first-child {
+  margin-bottom: 2px;
+}
+
+.paste-input-card #pasteButton {
+  font-size: clamp(0.86rem, 3.2vw, 0.98rem) !important;
+}
+
+#pasteClearButton,
+#clearButton {
+  font-size: clamp(0.88rem, 3.25vw, 0.99rem) !important;
+}
+
+@media (max-width: 720px) {
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    min-height: 58px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    letter-spacing: 0 !important;
+  }
+
+  .paste-input-card #pasteButton {
+    font-size: 0.84rem !important;
+  }
+
+  #pasteClearButton,
+  #clearButton {
+    font-size: 0.89rem !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    min-height: 60px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .paste-input-card #pasteButton {
+    font-size: 0.79rem !important;
+  }
+
+  #pasteClearButton,
+  #clearButton {
+    font-size: 0.85rem !important;
+  }
+}
+
+
+/* 2026-06-19 v12: explicit 2-line action buttons for Android/Web consistency */
+.paste-input-card #pasteButton,
+.paste-secondary-buttons button {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  white-space: normal !important;
+  text-align: center !important;
+  min-height: 62px !important;
+  height: auto !important;
+  padding: 10px 8px !important;
+  line-height: 1.06 !important;
+  overflow: visible !important;
+}
+
+.paste-input-card #pasteButton span,
+.paste-secondary-buttons button span {
+  display: block !important;
+  width: 100%;
+  text-align: center;
+}
+
+.paste-input-card #pasteButton span:first-child,
+.paste-secondary-buttons button span:first-child {
+  margin-bottom: 2px;
+}
+
+.paste-input-card #pasteButton {
+  font-size: 0.82rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+#pasteClearButton,
+#clearButton {
+  font-size: 0.90rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+@media (max-width: 720px) {
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    min-height: 64px !important;
+    padding: 10px 7px !important;
+  }
+  .paste-input-card #pasteButton {
+    font-size: 0.82rem !important;
+  }
+  #pasteClearButton,
+  #clearButton {
+    font-size: 0.90rem !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .paste-input-card #pasteButton,
+  .paste-secondary-buttons button {
+    min-height: 66px !important;
+    padding: 10px 6px !important;
+  }
+  .paste-input-card #pasteButton {
+    font-size: 0.80rem !important;
+  }
+  #pasteClearButton,
+  #clearButton {
+    font-size: 0.88rem !important;
+  }
+}
+
+
+/* 2026-06-29: QUAD WIDE / 4複勝ランク追加 */
+.four-place-card { --accent: #0f766e; --soft: #e9fbf8; --card-border: #0f766e; border-color: var(--card-border) !important; }
+.four-place-title { --accent: #0f766e; --soft: #e9fbf8; }
+.four-place-card .strategy-title {
+  background: linear-gradient(180deg, #13a397 0%, #0f766e 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+.four-place-main {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+  margin-bottom: 8px;
+}
+.rank-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  border-radius: 16px;
+  color: #ffffff;
+  font-weight: 950;
+  font-size: clamp(1.55rem, 6.2vw, 2.35rem);
+  letter-spacing: -0.04em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 10px rgba(10, 24, 32, .12);
+}
+.rank-splus { background: linear-gradient(180deg, #f6d36b 0%, #b98214 100%); color: #17202a; }
+.rank-s { background: linear-gradient(180deg, #2dd4bf 0%, #0f766e 100%); }
+.rank-a { background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%); }
+.rank-b { background: linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%); }
+.rank-c { background: linear-gradient(180deg, #94a3b8 0%, #475569 100%); }
+.rank-summary {
+  border: 1px solid #dce9e8;
+  border-radius: 16px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fffd 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.rank-summary span {
+  color: var(--muted);
+  font-size: clamp(.74rem, 2.8vw, .88rem);
+  font-weight: 800;
+}
+.rank-summary strong {
+  color: #0f4f49;
+  font-size: clamp(1.18rem, 4.5vw, 1.45rem);
+  line-height: 1.12;
+  margin-top: 3px;
+}
+.four-place-result-grid div:nth-child(1) { background: #e9fbf8 !important; }
+.four-place-result-grid div:nth-child(2) { background: #eef6fb !important; }
+.four-place-result-grid div:nth-child(3) { background: #fbf6e8 !important; }
+.four-place-result-grid div:nth-child(4) { background: #f4f1fb !important; }
+.rank-guide {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.rank-guide-item {
+  border: 1px solid #e3e8ef;
+  border-radius: 10px;
+  padding: 4px 2px;
+  text-align: center;
+  background: #ffffff;
+  color: #475569;
+}
+.rank-guide-item.active {
+  border-color: #0f766e;
+  background: #e9fbf8;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.rank-guide-item span {
+  display: block;
+  font-weight: 950;
+  line-height: 1.05;
+  font-size: clamp(.70rem, 2.6vw, .84rem);
+}
+.rank-guide-item strong {
+  display: block;
+  margin-top: 2px;
+  line-height: 1.05;
+  font-size: clamp(.54rem, 2.1vw, .68rem);
+  color: #0f4f49;
+}
+@media (max-width: 720px) {
+  .four-place-main { grid-template-columns: 62px minmax(0, 1fr); gap: 6px; }
+  .rank-badge { min-height: 58px; border-radius: 14px; }
+  .rank-summary { border-radius: 14px; padding: 7px 8px; }
+  .rank-guide { gap: 3px; }
+  .rank-guide-item { padding: 3px 1px; border-radius: 8px; }
+}
+@media (max-width: 390px) {
+  .four-place-main { grid-template-columns: 56px minmax(0, 1fr); }
+  .rank-badge { min-height: 54px; }
+}
+
+/* ===== QUAD WIDE v18 premium green / gold theme overrides ===== */
+:root {
+  --page-bg: #eef3ef;
+  --paper: #ffffff;
+  --paper-soft: #f5f7f3;
+  --text: #1f2a25;
+  --muted: #56645d;
+  --line: #d7ddd7;
+  --line-soft: #ecf0ec;
+  --gold: #b48b3b;
+  --green: #1f6f52;
+  --green-soft: #edf7f2;
+  --lavender: #7d8da8;
+  --lavender-soft: #f1f4f8;
+}
+body {
+  background: radial-gradient(circle at top, rgba(34,95,68,.10), rgba(255,255,255,0) 28%), linear-gradient(180deg, #f0f4ef 0%, #ffffff 32%);
+}
+main { max-width: 1180px; }
+.app-title-v18 {
+  background: linear-gradient(135deg, #0f5d42, #1e7958 58%, #c79d48 140%);
+  color: #fff;
+  border: 1px solid rgba(183,145,73,.45);
+  box-shadow: 0 14px 30px rgba(18,69,48,.16);
+}
+.app-title-v18 .app-title-main { letter-spacing: .04em; }
+.app-title-v18 .app-title-sub { color: rgba(255,255,255,.92); }
+.premium-card {
+  box-shadow: 0 8px 20px rgba(18,69,48,.08), inset 0 1px 0 rgba(255,255,255,.65);
+  border-color: #d9dfda;
+}
+.v18-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.v18-layout > .card { margin: 0; min-width: 0; }
+.compare-card textarea {
+  width: 100%;
+  border: 1px solid #c9d4cc;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, #fff, #f8fbf8);
+  resize: vertical;
+  min-height: 96px;
+}
+.compare-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.compare-actions button {
+  border: 1px solid #d1b16d;
+  border-radius: 12px;
+  padding: 9px 10px;
+  background: linear-gradient(180deg, #fffef8, #f4ead3);
+  color: #3b3120;
+  font-weight: 700;
+}
+.compare-note {
+  font-size: .9rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.insight-card { grid-column: 1 / -1; }
+.insight-hero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.hero-block {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid #d7dfd8;
+  background: linear-gradient(180deg, #ffffff, #f7fbf8);
+}
+.hero-block span {
+  display: block;
+  font-size: .82rem;
+  color: var(--muted);
+}
+.hero-block strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.14rem;
+  color: #123f32;
+}
+.hero-block em {
+  font-style: normal;
+  margin-left: 6px;
+  color: #b07f28;
+}
+.hero-block.main { background: linear-gradient(135deg, #f8fff9, #eef8f1); }
+.hero-block.support { background: linear-gradient(135deg, #fffdf6, #f8f1df); }
+.hero-block.value { background: linear-gradient(135deg, #f8fbff, #edf3fa); }
+.insight-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.metric-card {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid #d8dfd8;
+  background: linear-gradient(180deg, #fff, #f7faf8);
+}
+.metric-card span { display: block; color: var(--muted); font-size: .8rem; }
+.metric-card strong { display: block; font-size: 1.1rem; margin: 3px 0 2px; }
+.metric-card small { color: #51645c; font-size: .8rem; }
+.metric-card.low strong, .metric-card.high strong, .metric-card.mid strong, .metric-card.up strong, .metric-card.down strong, .metric-card.flat strong { color: #163f32; }
+.metric-card.danger.high { background: linear-gradient(180deg, #fff5f3, #fde8e6); }
+.metric-card.danger.mid { background: linear-gradient(180deg, #fffaf2, #fdf0d8); }
+.metric-card.danger.low { background: linear-gradient(180deg, #f6fff8, #eaf8ef); }
+.metric-card.stability.high { background: linear-gradient(180deg, #f5fff9, #e3f5ea); }
+.metric-card.stability.mid { background: linear-gradient(180deg, #fffdf4, #f8f0d7); }
+.metric-card.stability.low { background: linear-gradient(180deg, #fff7f6, #fbe7e5); }
+.metric-card.momentum.up { background: linear-gradient(180deg, #effdf2, #dbf6e0); }
+.metric-card.momentum.flat { background: linear-gradient(180deg, #f7fbff, #edf3fa); }
+.metric-card.momentum.down { background: linear-gradient(180deg, #fff5f4, #fce6e4); }
+.metric-card.momentum.neutral { background: linear-gradient(180deg, #fafafa, #f1f3f1); }
+.pair-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pair-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid #d7ddd8;
+  background: #fff;
+  font-weight: 700;
+}
+.pair-chip strong { color: #234335; }
+.pair-chip.grade-s { background: linear-gradient(180deg, #f0fff5, #ddf5e7); }
+.pair-chip.grade-a { background: linear-gradient(180deg, #fffdf5, #f8efd7); }
+.pair-chip.grade-b { background: linear-gradient(180deg, #f8fbff, #ecf2f9); }
+.pair-chip.grade-c { background: linear-gradient(180deg, #fafafa, #f1f2f1); }
+.small-note h2, .insight-title, .compare-title { color: #215640; }
+.strategy-title.insight-title::after,
+.strategy-title.compare-title::after { background: linear-gradient(90deg, #1d7a58, #c79c46); }
+
+@media (max-width: 860px) {
+  .v18-layout { grid-template-columns: 1fr; }
+  .insight-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair-chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .insight-hero, .insight-metrics { grid-template-columns: 1fr; }
+  .compare-actions { grid-template-columns: 1fr; }
+  .pair-chip-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* QUAD WIDE v18 premium emerald UI */
+:root {
+  --emerald-deep: #05291d;
+  --emerald: #0f5d3d;
+  --emerald-bright: #1aa06d;
+  --emerald-soft: #e9fbf4;
+  --gold-v18: #cba64b;
+  --gold-v18-dark: #8f6a17;
+  --ink-v18: #203238;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #eaf8f1 0%, #ffffff 36%, #ffffff 100%) !important;
+}
+
+.app-title-card.v18-title-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(26,114,78,.90), rgba(42,145,98,.84) 52%, rgba(214,178,82,.82)) !important;
+  border: 1px solid #ccb26b !important;
+  box-shadow: 0 10px 24px rgba(22, 98, 70, .13) !important;
+}
+
+.app-title-card.v18-title-card::before {
+  background: linear-gradient(90deg, #ffe6a6, #55d99f, #ffe6a6) !important;
+  height: 5px;
+  margin: -2px 0 8px;
+}
+
+.v18-title-card .app-title-main {
+  color: #fff9dc;
+  text-shadow: 0 2px 8px rgba(0,0,0,.22);
+  letter-spacing: .02em;
+}
+
+.v18-title-card .app-title-sub {
+  color: rgba(255, 249, 220, .88);
+}
+
+.v18-layout .card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfffd 100%);
+  border-color: #d8e8df;
+}
+
+.v18-core-card,
+.v18-signal-card {
+  --accent: var(--emerald);
+  --soft: var(--emerald-soft);
+  --card-border: var(--emerald);
+  border-color: var(--card-border) !important;
+}
+
+.v18-core-card .strategy-title,
+.v18-signal-card .strategy-title {
+  background: linear-gradient(180deg, #1b8c61 0%, #0d5a3d 100%) !important;
+  color: #fffdf0 !important;
+  border: none !important;
+}
+
+.v18-overall {
+  border-radius: 999px;
+  padding: 9px 13px;
+  margin-bottom: 8px;
+  color: #fff;
+  font-weight: 950;
+  text-align: center;
+  font-size: clamp(.98rem, 3.9vw, 1.18rem);
+  letter-spacing: .03em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 4px 14px rgba(0,0,0,.10);
+}
+.v18-overall.tone-strong { background: linear-gradient(180deg, #148e60, #07563b); }
+.v18-overall.tone-good { background: linear-gradient(180deg, #1f9e70, #0f6b4a); }
+.v18-overall.tone-watch { background: linear-gradient(180deg, #c79a2b, #966e12); }
+.v18-overall.tone-danger { background: linear-gradient(180deg, #c1271f, #8f1d16); }
+.v18-overall.tone-neutral { background: linear-gradient(180deg, #7f8ea3, #627187); }
+
+.v18-core-grid div:nth-child(1) { background: #e9fbf4 !important; }
+.v18-core-grid div:nth-child(2) { background: #fff8e7 !important; }
+.v18-core-grid div:nth-child(3) { background: #eef6fb !important; }
+.v18-core-grid div:nth-child(4) { background: #f4f1fb !important; }
+
+.v18-partner-foot {
+  margin-top: 8px;
+  border: 1px solid #e0e8dd;
+  border-radius: 13px;
+  padding: 8px;
+  background: linear-gradient(180deg, #ffffff, #f9fffb);
+}
+.v18-partner-foot span {
+  display: block;
+  color: var(--emerald);
+  font-weight: 900;
+  font-size: clamp(.78rem, 2.8vw, .92rem);
+}
+.v18-partner-foot strong {
+  display: block;
+  margin-top: 3px;
+  color: #243447;
+  font-size: clamp(.78rem, 2.8vw, .92rem);
+  line-height: 1.25;
+}
+
+.signal-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.signal-item {
+  border: 1px solid #e2e9ef;
+  border-radius: 13px;
+  padding: 7px 8px;
+  background: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.signal-item span {
+  display: block;
+  color: #5f6b73;
+  font-size: clamp(.70rem, 2.7vw, .84rem);
+  line-height: 1.1;
+  font-weight: 800;
+}
+.signal-item strong {
+  display: inline-block;
+  margin-top: 2px;
+  color: #243447;
+  font-size: clamp(.95rem, 3.5vw, 1.12rem);
+  line-height: 1.05;
+  font-weight: 950;
+}
+.signal-item em {
+  display: block;
+  margin-top: 3px;
+  color: #4b5962;
+  font-size: clamp(.68rem, 2.55vw, .78rem);
+  line-height: 1.15;
+  font-style: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.signal-good { background: #e9fbf4 !important; border-color: #b7e6d2 !important; }
+.signal-watch { background: #fff8e7 !important; border-color: #eed99e !important; }
+.signal-danger { background: #fff1ef !important; border-color: #f0bab3 !important; }
+.snapshot-status {
+  margin-top: 8px;
+  padding: 7px 8px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fbf9, #ffffff);
+  border: 1px solid #e2e9ef;
+  color: #52606a;
+  font-weight: 800;
+  font-size: clamp(.66rem, 2.6vw, .78rem);
+  line-height: 1.18;
+}
+
+.snapshot-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.snapshot-buttons button {
+  width: 100%;
+  min-height: 54px !important;
+  padding: 8px 6px !important;
+  border-radius: 14px;
+  line-height: 1.06 !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  white-space: normal !important;
+  color: #ffffff;
+  font-weight: 950;
+  font-size: clamp(.74rem, 2.9vw, .88rem) !important;
+}
+.snapshot-buttons button span { display: block; width: 100%; text-align: center; }
+#snapshotSaveButton {
+  background: linear-gradient(180deg, #1aa06d 0%, #0f6b4a 100%) !important;
+  border-color: #108057 !important;
+}
+#snapshotClearButton {
+  background: linear-gradient(180deg, #c7a03b 0%, #9c7618 100%) !important;
+  border-color: #98751d !important;
+}
+
+.v18-layout .tri-row-layout .strategy-title,
+.v18-layout .odds-title {
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 720px) {
+  .v18-overall { padding: 8px 10px; font-size: .96rem; }
+  .snapshot-buttons { gap: 6px; }
+  .snapshot-buttons button { min-height: 58px !important; font-size: .72rem !important; padding-left: 4px !important; padding-right: 4px !important; }
+  .signal-item { padding: 6px; }
+  .signal-item em { font-size: .67rem; }
+}
+
+@media (max-width: 520px) {
+  .snapshot-buttons button { min-height: 60px !important; font-size: .68rem !important; }
+  .v18-partner-foot strong { font-size: .72rem; }
+  .snapshot-status { font-size: .65rem; }
+}
+
+/* QUAD WIDE v18 two-column final layout fix 2026-06-29 */
+.v18-layout {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: start !important;
+  margin-top: 8px !important;
+}
+
+.v18-layout > .card {
+  min-width: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.v18-input-card {
+  grid-column: 1 / -1 !important;
+}
+
+.v18-input-card .paste-box.always-open {
+  margin-top: 0 !important;
+  padding: 8px !important;
+}
+
+.v18-input-card textarea {
+  min-height: 74px !important;
+  height: 74px !important;
+  max-height: 120px !important;
+}
+
+.v18-input-card .paste-secondary-buttons,
+.v18-input-card .snapshot-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.v18-input-card .paste-secondary-buttons button,
+.v18-input-card .snapshot-buttons button,
+.v18-input-card #pasteButton {
+  min-height: 48px !important;
+  height: auto !important;
+}
+
+.v18-layout .strategy-title,
+.v18-layout .odds-title {
+  margin-bottom: 8px !important;
+}
+
+.v18-layout .result-grid,
+.v18-layout .condition-list,
+.v18-layout .signal-list {
+  gap: 6px !important;
+}
+
+.v18-layout .result-grid div,
+.v18-layout .condition-list div,
+.v18-layout .signal-item {
+  min-height: 42px !important;
+  padding: 6px 7px !important;
+}
+
+.v18-layout .reason {
+  margin-top: 7px !important;
+}
+
+.four-place-main {
+  gap: 8px !important;
+  margin-bottom: 7px !important;
+}
+
+.rank-guide {
+  margin-top: 7px !important;
+}
+
+.odds-table-card,
+#detailsBox,
+.small-note {
+  margin-top: 12px !important;
+}
+
+/* Duplicate-layout guard: only the intended v18 layout should display strategy cards. */
+body > main > .tri-row-layout + .paste-secondary-buttons,
+body > main > .tri-row-layout + .snapshot-buttons {
+  display: none !important;
+}
+
+@media (max-width: 860px) {
+  .v18-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .v18-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .v18-layout > .card {
+    padding: 7px 7px 8px !important;
+    border-radius: 15px !important;
+  }
+
+  .v18-input-card {
+    padding: 8px !important;
+  }
+
+  .v18-input-card textarea {
+    min-height: 68px !important;
+    height: 68px !important;
+  }
+
+  .v18-input-card .paste-secondary-buttons button,
+  .v18-input-card .snapshot-buttons button,
+  .v18-input-card #pasteButton {
+    min-height: 50px !important;
+    font-size: .72rem !important;
+  }
+
+  .v18-layout .strategy-title,
+  .v18-layout .odds-title,
+  .v18-layout .odds-title-two-line {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 8px 8px !important;
+    font-size: .78rem !important;
+  }
+
+  .v18-layout .result-grid span,
+  .v18-layout .condition-list span,
+  .signal-item span,
+  .reason {
+    font-size: .68rem !important;
+  }
+
+  .v18-layout .result-grid strong,
+  .v18-layout .condition-list strong,
+  .signal-item strong {
+    font-size: .82rem !important;
+  }
+
+  .signal-item em {
+    font-size: .62rem !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .v18-layout {
+    gap: 7px !important;
+  }
+
+  .v18-layout > .card {
+    padding: 6px !important;
+  }
+
+  .v18-layout .strategy-title,
+  .v18-layout .odds-title,
+  .v18-layout .odds-title-two-line {
+    font-size: .72rem !important;
+    padding: 7px 6px !important;
+  }
+
+  .v18-layout .result-grid strong,
+  .v18-layout .condition-list strong,
+  .signal-item strong {
+    font-size: .76rem !important;
+  }
+
+  .v18-input-card .paste-secondary-buttons button,
+  .v18-input-card .snapshot-buttons button,
+  .v18-input-card #pasteButton {
+    font-size: .66rem !important;
+  }
+}
+
+
+/* QUAD WIDE v18 equal-pair layout 2026-06-29 */
+.v18-layout {
+  display: block !important;
+  margin-top: 8px !important;
+}
+
+.v18-layout > .card,
+.v18-layout > .v18-pair-row {
+  margin: 0 0 10px !important;
+}
+
+.v18-pair-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+
+.v18-pair-row > .card {
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.v18-pair-row > .card > .result-grid,
+.v18-pair-row > .card > .condition-list,
+.v18-pair-row > .card > .signal-list,
+.v18-pair-row > .card > .four-place-main {
+  flex: 0 0 auto;
+}
+
+.v18-pair-row > .card > .reason,
+.v18-pair-row > .card > .snapshot-status,
+.v18-pair-row > .card > .v18-partner-foot {
+  margin-top: auto !important;
+}
+
+.v18-input-card {
+  width: 100% !important;
+  margin-bottom: 10px !important;
+}
+
+.v18-input-card .paste-box.always-open {
+  margin-top: 0 !important;
+  padding: 8px !important;
+}
+
+.v18-input-card textarea {
+  min-height: 74px !important;
+  height: 74px !important;
+  max-height: 120px !important;
+}
+
+.v18-input-card .paste-secondary-buttons,
+.v18-input-card .snapshot-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.v18-input-card #pasteButton,
+.v18-input-card .paste-secondary-buttons button,
+.v18-input-card .snapshot-buttons button {
+  min-height: 48px !important;
+}
+
+.v18-full-card {
+  width: 100% !important;
+  margin: 0 0 10px !important;
+}
+
+.v18-full-card .balance-result-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.v18-full-card .balance-result-grid > div {
+  min-height: 50px !important;
+}
+
+.v18-full-card .balance-result-grid > div:nth-child(1),
+.v18-full-card .balance-result-grid > div:nth-child(2) {
+  min-height: 56px !important;
+}
+
+.v18-layout .strategy-title,
+.v18-layout .odds-title {
+  margin-bottom: 8px !important;
+}
+
+.v18-layout .result-grid,
+.v18-layout .condition-list,
+.v18-layout .signal-list {
+  gap: 6px !important;
+}
+
+.v18-layout .result-grid div,
+.v18-layout .condition-list div,
+.v18-layout .signal-item {
+  min-height: 42px !important;
+  padding: 6px 7px !important;
+}
+
+.v18-layout .reason {
+  margin-top: 7px !important;
+}
+
+.four-place-main {
+  gap: 8px !important;
+  margin-bottom: 7px !important;
+}
+
+.rank-guide {
+  margin-top: 7px !important;
+}
+
+.odds-table-card,
+#detailsBox,
+.small-note {
+  margin-top: 12px !important;
+}
+
+@media (max-width: 720px) {
+  .v18-pair-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .v18-pair-row > .card,
+  .v18-full-card,
+  .v18-input-card {
+    padding: 7px 7px 8px !important;
+    border-radius: 15px !important;
+  }
+
+  .v18-input-card textarea {
+    min-height: 68px !important;
+    height: 68px !important;
+  }
+
+  .v18-input-card #pasteButton,
+  .v18-input-card .paste-secondary-buttons button,
+  .v18-input-card .snapshot-buttons button {
+    min-height: 50px !important;
+    font-size: .72rem !important;
+  }
+
+  .v18-layout .strategy-title,
+  .v18-layout .odds-title,
+  .v18-layout .odds-title-two-line {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 8px 8px !important;
+    font-size: .78rem !important;
+  }
+
+  .v18-layout .result-grid span,
+  .v18-layout .condition-list span,
+  .signal-item span,
+  .reason,
+  .rank-guide-item span,
+  .rank-summary span {
+    font-size: .66rem !important;
+  }
+
+  .v18-layout .result-grid strong,
+  .v18-layout .condition-list strong,
+  .signal-item strong,
+  .rank-guide-item strong,
+  .rank-summary strong {
+    font-size: .80rem !important;
+  }
+
+  .rank-badge {
+    width: 58px !important;
+    min-height: 58px !important;
+    font-size: 1.24rem !important;
+  }
+
+  .signal-item em {
+    font-size: .60rem !important;
+  }
+
+  .v18-full-card .balance-result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .v18-pair-row {
+    gap: 7px !important;
+  }
+
+  .v18-pair-row > .card,
+  .v18-full-card,
+  .v18-input-card {
+    padding: 6px !important;
+  }
+
+  .v18-layout .strategy-title,
+  .v18-layout .odds-title,
+  .v18-layout .odds-title-two-line {
+    font-size: .70rem !important;
+    padding: 7px 6px !important;
+  }
+
+  .v18-layout .result-grid strong,
+  .v18-layout .condition-list strong,
+  .signal-item strong {
+    font-size: .74rem !important;
+  }
+
+  .v18-input-card #pasteButton,
+  .v18-input-card .paste-secondary-buttons button,
+  .v18-input-card .snapshot-buttons button {
+    font-size: .64rem !important;
+  }
+}
+
+/* QUAD WIDE v18 non-title font maximize 2026-06-29 */
+/* タイトル領域は維持し、カード本文だけを列崩れしない範囲で拡大 */
+main :not(.app-title-card):not(.app-title-card *) {
+  -webkit-text-size-adjust: 100%;
+}
+
+.v18-layout .result-grid span,
+.v18-layout .condition-list span,
+.signal-item span,
+.rank-summary span,
+.rank-guide-item span,
+.v18-partner-foot span,
+.snapshot-status,
+.reason {
+  font-size: clamp(.78rem, 2.85vw, .94rem) !important;
+  line-height: 1.13 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.v18-layout .result-grid strong,
+.v18-layout .condition-list strong,
+.signal-item strong,
+.rank-summary strong,
+.rank-guide-item strong,
+.v18-partner-foot strong {
+  font-size: clamp(.98rem, 3.65vw, 1.16rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.045em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.v18-layout .result-grid div,
+.v18-layout .condition-list div,
+.v18-layout .signal-item {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.v18-layout .strategy-title,
+.v18-layout .odds-title,
+.v18-layout .odds-title-two-line {
+  font-size: clamp(.95rem, 3.55vw, 1.08rem) !important;
+  letter-spacing: -0.04em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.v18-overall {
+  font-size: clamp(1.04rem, 4.1vw, 1.24rem) !important;
+  letter-spacing: -0.02em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.rank-badge {
+  font-size: clamp(1.75rem, 6.4vw, 2.45rem) !important;
+}
+
+.signal-item em {
+  font-size: clamp(.72rem, 2.55vw, .84rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.045em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.v18-input-card #pasteButton,
+.v18-input-card .paste-secondary-buttons button,
+.v18-input-card .snapshot-buttons button {
+  font-size: clamp(.82rem, 2.95vw, .96rem) !important;
+  letter-spacing: -0.045em !important;
+  white-space: normal !important;
+}
+
+.paste-box.always-open h3,
+.paste-message,
+input,
+select,
+textarea,
+th,
+td,
+.small-note,
+.details-grid div,
+.compact div {
+  font-size: clamp(.86rem, 2.75vw, .98rem) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.odds-table-card input {
+  font-size: clamp(.88rem, 2.8vw, 1.0rem) !important;
+  font-weight: 800 !important;
+}
+
+/* 列幅を守るため、数値・買い目系の強調表示は1行内で省略 */
+.result-grid strong,
+.condition-list strong,
+.rank-summary strong,
+.rank-guide-item strong,
+.metric-card strong,
+.details-grid strong {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+@media (max-width: 720px) {
+  .v18-layout .strategy-title,
+  .v18-layout .odds-title,
+  .v18-layout .odds-title-two-line {
+    font-size: .86rem !important;
+    letter-spacing: -0.055em !important;
+  }
+
+  .v18-layout .result-grid span,
+  .v18-layout .condition-list span,
+  .signal-item span,
+  .reason,
+  .rank-guide-item span,
+  .rank-summary span {
+    font-size: .74rem !important;
+    letter-spacing: -0.05em !important;
+  }
+
+  .v18-layout .result-grid strong,
+  .v18-layout .condition-list strong,
+  .signal-item strong,
+  .rank-guide-item strong,
+  .rank-summary strong {
+    font-size: .90rem !important;
+    letter-spacing: -0.06em !important;
+  }
+
+  .signal-item em,
+  .snapshot-status {
+    font-size: .68rem !important;
+  }
+
+  .v18-input-card #pasteButton,
+  .v18-input-card .paste-secondary-buttons button,
+  .v18-input-card .snapshot-buttons button {
+    font-size: .78rem !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .v18-layout .strategy-title,
+  .v18-layout .odds-title,
+  .v18-layout .odds-title-two-line {
+    font-size: .78rem !important;
+    letter-spacing: -0.065em !important;
+  }
+
+  .v18-layout .result-grid span,
+  .v18-layout .condition-list span,
+  .signal-item span,
+  .reason,
+  .rank-guide-item span,
+  .rank-summary span {
+    font-size: .68rem !important;
+  }
+
+  .v18-layout .result-grid strong,
+  .v18-layout .condition-list strong,
+  .signal-item strong,
+  .rank-guide-item strong,
+  .rank-summary strong {
+    font-size: .82rem !important;
+    letter-spacing: -0.07em !important;
+  }
+
+  .signal-item em,
+  .snapshot-status {
+    font-size: .62rem !important;
+  }
+
+  .v18-input-card #pasteButton,
+  .v18-input-card .paste-secondary-buttons button,
+  .v18-input-card .snapshot-buttons button {
+    font-size: .70rem !important;
+  }
+}
+
+/* QUAD WIDE v18 rank guide no-ellipsis 2026-06-29 */
+/* 4複勝判定の S+ / S / A / B / C と出現率は、省略せず少し大きめに表示 */
+.rank-guide {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+}
+
+.rank-guide-item {
+  min-width: 0 !important;
+  padding: 4px 1px !important;
+  overflow: visible !important;
+}
+
+.rank-guide-item span,
+.rank-guide-item strong {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  letter-spacing: -0.035em !important;
+  text-align: center !important;
+}
+
+.rank-guide-item span {
+  font-size: clamp(.70rem, 2.45vw, .84rem) !important;
+  line-height: 1.02 !important;
+}
+
+.rank-guide-item strong {
+  font-size: clamp(.62rem, 2.12vw, .74rem) !important;
+  line-height: 1.02 !important;
+  margin-top: 2px !important;
+}
+
+@media (max-width: 720px) {
+  .rank-guide { gap: 2px !important; }
+  .rank-guide-item { padding: 3px 1px !important; }
+  .rank-guide-item span { font-size: .66rem !important; }
+  .rank-guide-item strong { font-size: .58rem !important; letter-spacing: -0.045em !important; }
+}
+
+@media (max-width: 390px) {
+  .rank-guide { gap: 1px !important; }
+  .rank-guide-item { padding: 3px 0 !important; }
+  .rank-guide-item span { font-size: .62rem !important; }
+  .rank-guide-item strong { font-size: .54rem !important; letter-spacing: -0.055em !important; }
+}
+
+
+
+/* QUAD WIDE v18 table repaint stabilization 2026-06-29 */
+.odds-table-card,
+.table-wrap,
+#oddsRows {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.table-wrap {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+
+/* QUAD WIDE v18 mobile title/button enlargement 2026-06-29 */
+.v18-layout .strategy-title,
+.v18-layout .odds-title,
+.v18-layout .odds-title-two-line {
+  text-align: center !important;
+  justify-content: center !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.08 !important;
+}
+
+.balance-condition-card .strategy-title {
+  min-height: 52px !important;
+}
+
+.v18-input-card #pasteButton,
+.v18-input-card .paste-secondary-buttons button,
+.v18-input-card .snapshot-buttons button {
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+.v18-input-card #pasteButton span,
+.v18-input-card .paste-secondary-buttons button span,
+.v18-input-card .snapshot-buttons button span {
+  line-height: 1.08 !important;
+}
+
+@media (max-width: 720px) {
+  .v18-layout .strategy-title,
+  .v18-layout .odds-title,
+  .v18-layout .odds-title-two-line {
+    font-size: .96rem !important;
+    letter-spacing: -0.03em !important;
+    min-height: 52px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 9px 8px !important;
+  }
+
+  .balance-condition-card .strategy-title {
+    font-size: .92rem !important;
+    min-height: 56px !important;
+  }
+
+  .v18-input-card #pasteButton,
+  .v18-input-card .paste-secondary-buttons button,
+  .v18-input-card .snapshot-buttons button {
+    font-size: .86rem !important;
+    min-height: 54px !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  .v18-input-card #pasteButton span,
+  .v18-input-card .paste-secondary-buttons button span,
+  .v18-input-card .snapshot-buttons button span {
+    font-size: .86rem !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .v18-layout .strategy-title,
+  .v18-layout .odds-title,
+  .v18-layout .odds-title-two-line {
+    font-size: .88rem !important;
+    min-height: 50px !important;
+    padding: 8px 7px !important;
+  }
+
+  .balance-condition-card .strategy-title {
+    font-size: .84rem !important;
+    min-height: 54px !important;
+  }
+
+  .v18-input-card #pasteButton,
+  .v18-input-card .paste-secondary-buttons button,
+  .v18-input-card .snapshot-buttons button,
+  .v18-input-card #pasteButton span,
+  .v18-input-card .paste-secondary-buttons button span,
+  .v18-input-card .snapshot-buttons button span {
+    font-size: .78rem !important;
+  }
+}
+
+
+/* QUAD WIDE v18 title/decsion emphasis 2026-06-29 */
+.result .decision {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.four-place-card .strategy-title,
+.v12-result-card .strategy-title,
+.fourfive-result-card .strategy-title,
+.balance-result-card .strategy-title,
+.balance-condition-card .strategy-title {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+@media (max-width: 720px) {
+  .four-place-card .strategy-title,
+  .v12-result-card .strategy-title,
+  .fourfive-result-card .strategy-title,
+  .balance-result-card .strategy-title {
+    font-size: 1.02rem !important;
+    min-height: 52px !important;
+    padding: 9px 8px !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .balance-condition-card .strategy-title {
+    font-size: .98rem !important;
+    min-height: 60px !important;
+    padding: 8px 8px !important;
+    line-height: 1.02 !important;
+  }
+
+  .four-place-card .decision,
+  .v12-result-card .decision,
+  .fourfive-result-card .decision,
+  .balance-result-card .decision {
+    font-size: 1.08rem !important;
+    min-width: 72% !important;
+    padding: 9px 10px !important;
+    letter-spacing: .02em !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .four-place-card .strategy-title,
+  .v12-result-card .strategy-title,
+  .fourfive-result-card .strategy-title,
+  .balance-result-card .strategy-title {
+    font-size: .96rem !important;
+    min-height: 50px !important;
+  }
+
+  .balance-condition-card .strategy-title {
+    font-size: .92rem !important;
+    min-height: 58px !important;
+  }
+
+  .four-place-card .decision,
+  .v12-result-card .decision,
+  .fourfive-result-card .decision,
+  .balance-result-card .decision {
+    font-size: 1.02rem !important;
+    min-width: 74% !important;
+  }
+}
+
+
+/* QUAD WIDE v18 unified clear button + full text + larger headers 2026-06-30 */
+.v18-input-card .paste-action-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+
+.v18-input-card .paste-action-row button {
+  min-height: 56px !important;
+  font-size: .86rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  letter-spacing: -0.03em !important;
+}
+
+.v18-input-card #pasteButton {
+  margin: 0 !important;
+}
+
+#resetButton {
+  border: none !important;
+  color: #fff !important;
+  background: linear-gradient(180deg, #6993d6 0%, #4d71b4 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 3px 8px rgba(0,0,0,.10) !important;
+}
+
+#resetButton span,
+.v18-input-card .paste-action-row button span {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  line-height: 1.08 !important;
+}
+
+/* hide old split-clear row if any cached HTML remains */
+.v18-input-card .paste-secondary-buttons {
+  display: none !important;
+}
+
+/* explanation text should always show fully */
+.reason,
+.signal-item em,
+.v18-partner-foot span,
+.v18-partner-foot strong {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.18 !important;
+}
+
+.v18-partner-foot {
+  align-items: flex-start !important;
+}
+
+.signal-item em {
+  display: block !important;
+}
+
+/* larger green/gold/purple/teal section titles */
+@media (max-width: 720px) {
+  .four-place-card .strategy-title,
+  .v18-core-card .strategy-title,
+  .v18-signal-card .strategy-title,
+  .v12-result-card .strategy-title,
+  .fourfive-result-card .strategy-title,
+  .balance-result-card .strategy-title,
+  .balance-condition-card .strategy-title {
+    font-size: 1.08rem !important;
+    min-height: 58px !important;
+    padding: 10px 8px !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .balance-condition-card .strategy-title {
+    font-size: 1.00rem !important;
+    min-height: 62px !important;
+  }
+
+  .v18-input-card .paste-action-row button,
+  .v18-input-card .snapshot-buttons button {
+    font-size: .84rem !important;
+    min-height: 56px !important;
+  }
+
+  .reason {
+    font-size: .76rem !important;
+  }
+
+  .signal-item em,
+  .v18-partner-foot span,
+  .v18-partner-foot strong {
+    font-size: .72rem !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .four-place-card .strategy-title,
+  .v18-core-card .strategy-title,
+  .v18-signal-card .strategy-title,
+  .v12-result-card .strategy-title,
+  .fourfive-result-card .strategy-title,
+  .balance-result-card .strategy-title,
+  .balance-condition-card .strategy-title {
+    font-size: .98rem !important;
+    min-height: 54px !important;
+    padding: 9px 7px !important;
+  }
+
+  .balance-condition-card .strategy-title {
+    font-size: .92rem !important;
+    min-height: 58px !important;
+  }
+
+  .v18-input-card .paste-action-row button,
+  .v18-input-card .snapshot-buttons button {
+    font-size: .78rem !important;
+    min-height: 54px !important;
+  }
+
+  .reason {
+    font-size: .70rem !important;
+  }
+
+  .signal-item em,
+  .v18-partner-foot span,
+  .v18-partner-foot strong {
+    font-size: .66rem !important;
+  }
+}
+
+
+/* QUAD WIDE v18 compact title bars 2026-06-30 */
+.v18-layout .strategy-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+@media (max-width: 720px) {
+  .four-place-card .strategy-title,
+  .v18-core-card .strategy-title,
+  .v18-signal-card .strategy-title,
+  .v12-result-card .strategy-title,
+  .fourfive-result-card .strategy-title,
+  .balance-result-card .strategy-title {
+    font-size: 1.18rem !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    max-height: 42px !important;
+    padding: 4px 8px !important;
+    line-height: 1.0 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  .balance-condition-card .strategy-title {
+    font-size: 0.98rem !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    padding: 4px 8px !important;
+    line-height: 1.0 !important;
+    letter-spacing: -0.03em !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .four-place-card .strategy-title,
+  .v18-core-card .strategy-title,
+  .v18-signal-card .strategy-title,
+  .v12-result-card .strategy-title,
+  .fourfive-result-card .strategy-title,
+  .balance-result-card .strategy-title {
+    font-size: 1.10rem !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    max-height: 40px !important;
+    padding: 4px 7px !important;
+  }
+
+  .balance-condition-card .strategy-title {
+    font-size: 0.92rem !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    max-height: 44px !important;
+    padding: 4px 7px !important;
+  }
+}
+
+
+/* QUAD WIDE v18 two-line core title 2026-06-30 */
+.v18-core-title-two-line {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  line-height: 1.0 !important;
+}
+.v18-core-title-two-line span {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+@media (max-width: 720px) {
+  .v18-core-title-two-line {
+    min-height: 48px !important;
+    height: 48px !important;
+    max-height: 48px !important;
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+}
+@media (max-width: 390px) {
+  .v18-core-title-two-line {
+    min-height: 46px !important;
+    height: 46px !important;
+    max-height: 46px !important;
+  }
+}
+
+
+/* QUAD WIDE v18 input-gap removal + condition enlargement 2026-06-30 */
+.v18-input-card {
+  padding-bottom: 4px !important;
+}
+
+.v18-input-card .paste-box.always-open {
+  padding-bottom: 4px !important;
+}
+
+.v18-input-card .paste-message {
+  margin: 4px 0 0 !important;
+  min-height: 0 !important;
+  line-height: 1.05 !important;
+}
+
+.v18-layout {
+  row-gap: 8px !important;
+}
+
+.balance-condition-card .condition-list div {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+@media (max-width: 720px) {
+  .balance-condition-card .condition-list div {
+    min-height: 62px !important;
+    padding: 8px 8px !important;
+    border-radius: 14px !important;
+  }
+
+  .balance-condition-card .condition-list span {
+    font-size: .74rem !important;
+    line-height: 1.05 !important;
+  }
+
+  .balance-condition-card .condition-list strong {
+    font-size: 1.04rem !important;
+    line-height: 1.05 !important;
+    margin-top: 3px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .balance-condition-card .condition-list div {
+    min-height: 58px !important;
+    padding: 7px 7px !important;
+  }
+
+  .balance-condition-card .condition-list span {
+    font-size: .70rem !important;
+  }
+
+  .balance-condition-card .condition-list strong {
+    font-size: .98rem !important;
+  }
+}
+
+
+/* QUAD WIDE v18 input table fit without horizontal scroll 2026-06-30 */
+.odds-table-card .table-wrap {
+  overflow-x: hidden !important;
+}
+
+.odds-table-card table {
+  min-width: 0 !important;
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+
+.odds-table-card th,
+.odds-table-card td {
+  padding: 5px 4px !important;
+}
+
+.odds-table-card th {
+  white-space: normal !important;
+  line-height: 1.05 !important;
+  text-align: center !important;
+}
+
+.odds-table-card td.rank {
+  width: auto !important;
+  text-align: center !important;
+}
+
+.odds-table-card th:nth-child(1),
+.odds-table-card td:nth-child(1) { width: 9% !important; }
+.odds-table-card th:nth-child(2),
+.odds-table-card td:nth-child(2) { width: 10% !important; }
+.odds-table-card th:nth-child(3),
+.odds-table-card td:nth-child(3) { width: 26% !important; }
+.odds-table-card th:nth-child(4),
+.odds-table-card td:nth-child(4) { width: 13% !important; }
+.odds-table-card th:nth-child(5),
+.odds-table-card td:nth-child(5) { width: 21% !important; }
+.odds-table-card th:nth-child(6),
+.odds-table-card td:nth-child(6) { width: 21% !important; }
+
+.odds-table-card input {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 4px 3px !important;
+  text-align: center !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+}
+
+.odds-table-card .horseName {
+  text-align: left !important;
+  padding-left: 4px !important;
+}
+
+@media (max-width: 720px) {
+  .odds-table-card th,
+  .odds-table-card td {
+    padding: 4px 2px !important;
+  }
+
+  .odds-table-card th {
+    font-size: .70rem !important;
+    letter-spacing: -0.04em !important;
+  }
+
+  .odds-table-card td.rank {
+    font-size: .78rem !important;
+  }
+
+  .odds-table-card input {
+    font-size: .76rem !important;
+    padding: 4px 2px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .odds-table-card th {
+    font-size: .64rem !important;
+  }
+
+  .odds-table-card input {
+    font-size: .72rem !important;
+    padding: 3px 1px !important;
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QUAD WIDE v18</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <main>
+    <div class="app-title-card v18-title-card">
+      <div class="app-title-main">QUAD WIDE v18</div>
+      <div class="app-title-sub">4番人気複勝圏内 × ワイド相手選別 × 直前変動</div>
+    </div>
+
+    <div class="v18-layout">
+      <section class="card paste-card paste-input-card v18-input-card">
+        <h2 class="odds-title odds-title-two-line"><span>単勝・複勝オッズ</span><span>入力（人気順10頭）</span></h2>
+        <div class="paste-box always-open">
+          <h3>一括貼り付け</h3>
+          <textarea id="pasteArea" rows="8" aria-label="一括貼り付け入力欄"></textarea>
+          <div class="paste-action-row">
+            <button id="pasteButton" type="button"><span>貼り付け内容を</span><span>反映して判定</span></button>
+            <button id="resetButton" type="button"><span>貼り付け欄・入力表を</span><span>クリア</span></button>
+          </div>
+          <div class="snapshot-buttons">
+            <button id="snapshotSaveButton" type="button"><span>直前比較用に</span><span>現在値を保存</span></button>
+            <button id="snapshotClearButton" type="button"><span>比較データを</span><span>クリア</span></button>
+          </div>
+          <p id="pasteMessage" class="paste-message" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div class="v18-pair-row">
+        <section class="card result four-place-card" id="fourPlaceResultBox" aria-live="polite"></section>
+        <section class="card balance-condition-card" id="balanceConditionBox" aria-live="polite"></section>
+      </div>
+
+      <div class="v18-pair-row">
+        <section class="card result v18-core-card" id="v18CoreBox" aria-live="polite"></section>
+        <section class="card result v18-signal-card" id="v18SignalBox" aria-live="polite"></section>
+      </div>
+
+      <div class="v18-pair-row">
+        <section class="card result v12-result-card" id="resultBox" aria-live="polite"></section>
+        <section class="card result fourfive-result-card" id="fourFiveResultBox" aria-live="polite"></section>
+      </div>
+
+      <section class="card result balance-result-card v18-full-card" id="balanceResultBox" aria-live="polite"></section>
+    </div>
+
+    <section class="card odds-table-card">
+      <h2 class="odds-title">入力表（人気順10頭）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>人気順</th>
+              <th>馬番</th>
+              <th>馬名</th>
+              <th>単勝</th>
+              <th>複勝下限</th>
+              <th>複勝上限</th>
+            </tr>
+          </thead>
+          <tbody id="oddsRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="detailsBox"></section>
+
+    <section class="card small-note">
+      <h2>仕様</h2>
+      <p>JRA公式ページの単勝・複勝オッズ上位10頭分を一括貼り付けし、現行v12、V12 Wide4-5、Wide45 Balance v1.1、4複勝ランク、v18追加5要素を共通入力で同時判定します。</p>
+      <p>既存の単独判定戦略は残し、新たに「4軸相手判定」「4人気危険除外フィルター」「4人気複勝安定度」「レース質分類」「直前オッズ変動」を追加しています。</p>
+      <p>直前オッズ変動は、比較したい時点で「現在値を保存」し、次回貼り付け後に現在値との差を表示します。</p>
+    </section>
+  </main>
+
+  <script src="strategy.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

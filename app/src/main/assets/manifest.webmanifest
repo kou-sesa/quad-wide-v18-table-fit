@@ -1,0 +1,11 @@
+{
+  "name": "QUAD WIDE v18",
+  "short_name": "QW v18",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#06291c",
+  "theme_color": "#0f5d3d",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
